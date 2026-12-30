@@ -24,8 +24,8 @@ def validate_video_duration(duration_str: str) -> str:
     """
     if not duration_str:
         return duration_str
-    # Strip the 's' suffix and parse as integer
-    num_str = duration_str.rstrip("sS")
+    # Strip leading/trailing whitespace and the 's' suffix, then parse as integer
+    num_str = duration_str.strip().rstrip("sS")
     try:
         val = int(num_str)
     except ValueError:
