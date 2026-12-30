@@ -35,3 +35,12 @@ def test_empty_string_accepted():
     """Empty string should be accepted (no duration means no validation)."""
     result = validate_video_duration("")
     assert result == ""
+
+def test_whitespace_handling():
+    """Whitespace in duration string should be handled gracefully."""
+    # Leading/trailing whitespace should be accepted and original returned
+    result = validate_video_duration(" 5s ")
+    assert result == " 5s "  # Original string returned as-is
+    # Only whitespace should be rejected
+    with pytest.raises(ValueError, match="Invalid duration format"):
+        validate_video_duration("   ")
